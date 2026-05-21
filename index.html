@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: "MyCustomFont"; /* 내가 지을 이름 */
+        src: url("fonts_220507/ttf/DOSGothic.ttf") format("truetype"); /* 파일 경로와 형식 */
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+
+      #bgVideo {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -10;
+      }
+
+      .game-container {
+        position: relative;
+        width: 30%;
+      }
+
+      #imgBox {
+        width: 50%;
+        height: 50%;
+        object-fit: cover;
+      }
+
+      #game {
+        width: 100%;
+        position: relative;
+        display: block;
+        z-index: 1;
+      }
+
+      .wrap {
+        /* border: 1px solid red; */
+        width: 50%;
+        position: absolute;
+        top: 13%;
+        left: 25.5%;
+        text-align: center;
+        z-index: 2;
+      }
+
+      .wrap h3 {
+        font-size: 1rem;
+        font-family: "MyCustomFont";
+        font-weight: bold;
+      }
+      #result {
+        font-size: 0.7rem;
+        font-family: "MyCustomFont";
+      }
+      #chance {
+        font-size: 0.7rem;
+        font-family: "MyCustomFont";
+      }
+      #user {
+        font-size: 0.7rem;
+        font-family: "MyCustomFont";
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 배경비디오 -->
+    <video autoplay muted loop id="bgVideo">
+      <source src="img/bg.mp4" type="video/mp4" />
+    </video>
+
+    <!-- html -->
+    <div class="game-container">
+      <img id="game" src="img/game.svg" />
+      <div class="wrap">
+        <h3>숫자 맞추기 게임</h3>
+        <img id="imgBox" src="img/up or down.svg" alt="" />
+        <div id="result">결과화면 : up/down/bingo</div>
+        <div id="chance">남은찬스 : 5번</div>
+        <input
+          id="user"
+          placeholder="1부터 100까지의 수 입력"
+          onkeypress="
+            if (event.keyCode == 13) {
+              play();
+            }
+          "
+        />
+        <button id="play" type="button" class="btn btn-primary">시작</button>
+        <button id="reset" type="button" class="btn btn-primary">재시작</button>
+      </div>
+    </div>
+
+    <!-- script -->
+    <script src="custom.js"></script>
+  </body>
+</html>
+<!-- 
+1. html 요소 가지고 오기
+result, chance, user, play, reset
+2. random 수 만들기 (1~100까지의 수) randomNum()함수안에 만들기
+3.play라는 함수를 만들어서 사용자가 입력한 값을 가지고 옴
+4. 시작버튼 클릭했을때 play함수 호출
+5. play함수 안에 입력받은 수와 컴퓨터 수 비교해서 up, down, bingo, 숫자를 입력해주세요
+6. up, down, bingo에 해당하는 이미지 변경시킴
+7. 1보다 작고 100보다 크면 "1부터 100까지의 숫자를 입력하세요" 메시지 나옴
+8. chance를 1씩 감소시키고 남은찬스 몇개라고 출력
+chance가 1보다 작으면 시작버튼 비활성화
+chance 자리에 gamover라는 글자 출력
+9. 숫자 입력하고 키보드 enter를 누르면 play()함수로 가게 함
+10. user를 focus하면 기존 숫자 삭제
+ -->
